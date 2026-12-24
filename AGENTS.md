@@ -77,3 +77,27 @@ Dependabot (`.github/dependabot.yml`) opens monthly PRs for GitHub Actions, npm 
 Headless Chrome and Edge cannot open a remote-debugging port on this machine; to check page behaviour, load the `hugo server` pages in jsdom.
 
 The CSP in `static/_headers` is enforced, so the browser blocks any host it does not list. Adding an embed, external image or script means adding its host to the matching directive; there is no Alpine.js, so `script-src` needs no `'unsafe-eval'`.
+
+## Portfolio
+
+`portfolio/` is a second, independent Hugo site for `https://mmatokovic.dev/`.
+It uses the same pinned Sleeve submodule and the root Node/pnpm dependencies,
+with its own bilingual content, layouts, and static headers. Misli retains its
+base URL, content, templates and deployment. The small portfolio layouts reuse
+Sleeve's head, footer, CSS, icons and dark-mode code; they do not add a logo.
+
+Build or preview from the repository root:
+
+```sh
+hugo --config portfolio/hugo.toml --gc --minify --panicOnWarning
+python3 portfolio/check.py
+hugo server --config portfolio/hugo.toml --port 1314
+```
+
+For a separate Netlify project, import this repository using the `main` branch,
+leave the base directory at the root and set the package directory to
+`portfolio`. Netlify reads `portfolio/netlify.toml`, builds from the root and
+publishes `public-portfolio`, not Misli's `public`.
+Keep the Hugo version in both Netlify configs aligned.
+Once the separate project is ready, connect the apex `mmatokovic.dev` domain
+to it without changing `misli.mmatokovic.dev` or the domain's email records.

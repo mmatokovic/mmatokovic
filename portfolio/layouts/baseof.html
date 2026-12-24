@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head" . }}
+</head>
+<body class="bg-white text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 dark:focus:bg-gray-900">{{ T "skipToContent" }}</a>
+  <div class="mx-auto max-w-4xl px-6 sm:px-8">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 py-6 dark:border-gray-800">
+      <a href="{{ site.Home.RelPermalink }}" class="font-semibold tracking-tight">{{ site.Title }}</a>
+      <div class="flex items-center gap-4">
+        {{ range .Translations }}
+        <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" class="text-sm text-gray-600 underline-offset-4 hover:underline dark:text-gray-400">{{ .Language.Label }}</a>
+        {{ end }}
+        <button type="button" data-theme-toggle class="rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+          <span class="sr-only">{{ T "toggleDarkMode" }}</span>
+          <span class="dark:hidden">{{ partial "utils/icon" (dict "name" "moon" "attributes" "height=22") }}</span>
+          <span class="hidden dark:inline">{{ partial "utils/icon" (dict "name" "sun" "attributes" "height=22") }}</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="min-w-0">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="border-t border-gray-200 dark:border-gray-800">
+      {{ partial "footer" . }}
+    </footer>
+  </div>
+</body>
+</html>

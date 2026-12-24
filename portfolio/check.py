@@ -1,0 +1,54 @@
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+        self.canonicals = []
+        self.lang = None
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs.get("href"))
+        for key in ("href", "src"):
+            if key in attrs:
+                self.links.append(attrs[key])
+
+
+def check_page(root, relative, language, translation):
+    file = root / relative / "index.html"
+    page = Page(file)
+    assert page.lang == language
+    assert page.canonicals == [f"https://mmatokovic.dev/{relative}"]
+    assert translation in page.links
+    assert "mailto:me@mmatokovic.dev" in page.links
+    assert {"main", "title", "services", "projects", "contact"} <= page.ids
+    assert "https://github.com/mmatokovic" in page.links
+    assert "https://misli.mmatokovic.dev/" in page.links
+    assert "Ⰿ" not in file.read_text(encoding="utf-8")
+    for link in page.links:
+        url = urlsplit(link)
+        if not url.scheme and url.path.startswith("/"):
+            target = root / url.path.lstrip("/")
+            assert target.is_file() or (target / "index.html").is_file(), link
+
+
+if __name__ == "__main__":
+    root = Path("public-portfolio")
+    check_page(root, "", "hr-HR", "/en/")
+    check_page(root, "en/", "en-US", "/")
+    assert not (root / "objave").exists()
+    assert not (root / "en/posts").exists()
+    assert not (root / "_redirects").exists()
+    assert "X-Robots-Tag: noindex" not in (root / "_headers").read_text()
+    print("Both portfolio languages, links, assets and isolation verified.")
