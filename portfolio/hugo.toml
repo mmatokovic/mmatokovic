@@ -39,6 +39,9 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   [module.hugoVersion]
     min = '0.168.0'
   [[module.mounts]]
+    source = 'portfolio/data'
+    target = 'data'
+  [[module.mounts]]
     source = 'portfolio/assets'
     target = 'assets'
   [[module.mounts]]

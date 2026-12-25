@@ -1,3 +1,4 @@
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -10,6 +11,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.canonicals = []
         self.previews = {}
+        self.technology = {}
         self.lang = None
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -21,6 +23,8 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonicals.append(attrs.get("href"))
+        if tag == "img" and attrs.get("src", "").startswith("/technologies/"):
+            self.technology[attrs["src"]] = attrs.get("alt")
         if tag == "img" and attrs.get("src", "").startswith("/previews/"):
             self.previews[attrs["src"]] = attrs
         for key in ("href", "src"):
@@ -35,10 +39,16 @@ def check_page(root, relative, language, translation):
     assert page.canonicals == [f"https://mmatokovic.dev/{relative}"]
     assert translation in page.links
     assert "mailto:me@mmatokovic.dev" in page.links
-    assert {"main", "title", "services", "projects", "contact"} <= page.ids
+    assert {"main", "title", "services", "skills", "projects", "contact"} <= page.ids
     assert "https://github.com/mmatokovic" in page.links
     assert "https://misli.mmatokovic.dev/" in page.links
     assert "https://mobilebloodclinic.ie/" in page.links
+    groups = json.loads(Path("portfolio/data/technologies.json").read_text())["groups"]
+    expected = {
+        f"/technologies/{icon['slug']}.svg": icon["name"]
+        for group in groups for icon in group["icons"]
+    }
+    assert page.technology == expected
     assert set(page.previews) == {
         "/previews/venus-hot-yoga.webp",
         "/previews/mobile-blood-clinic.webp",

@@ -14,25 +14,30 @@ services:
     description: "Scripts, data processing, public-source monitoring and notifications that replace repetitive manual tasks."
   - name: "Technical help and maintenance"
     description: "Troubleshooting, improvements to existing software, testing, CI/CD, Docker and help shipping an application."
+skillsTitle: "Technical skills"
+skillsIntro: "Technologies I work with in professional and personal projects."
 projectsTitle: "Selected work"
 projectsIntro: "A few public projects and collaborations across the different areas I work in."
 projectsOtherTitle: "Other projects"
 projects:
   - name: "Venus Hot Yoga"
     preview: "/previews/venus-hot-yoga.webp"
-    category: "Website · Hugo"
+    category: "Website"
+    technology: [{"name": "Hugo", "slug": "hugo"}, {"name": "Tailwind CSS", "slug": "tailwindcss"}]
     description: "A content-managed website for a yoga studio."
     links:
       - { label: "Website", url: "https://venushotyoga.hr/" }
       - { label: "GitHub", url: "https://github.com/mmatokovic/venushotyoga" }
   - name: "Mobile Blood Clinic"
     preview: "/previews/mobile-blood-clinic.webp"
-    category: "Website · Squarespace"
+    category: "Website"
+    technology: [{"name": "Squarespace", "slug": "squarespace"}]
     description: "A website for a mobile blood collection service in Ireland, presenting services and appointment booking."
     links:
       - { label: "Website", url: "https://mobilebloodclinic.ie/" }
   - name: "Fiskalizacija Java SDK"
-    category: "Java · Open source"
+    category: "Open source"
+    technology: [{"name": "Java", "slug": "java"}, {"name": "Spring Boot", "slug": "spring"}]
     description: "A public SDK for Croatian fiscalization and e-invoice validation."
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/fiskalizacija-java" }
@@ -42,7 +47,8 @@ projects:
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/hr-monitor" }
   - name: "Matrix Codes API"
-    category: "Kotlin · REST API"
+    category: "REST API"
+    technology: [{"name": "Kotlin", "slug": "kotlin"}]
     description: "An API for generating and decoding QR codes and barcodes."
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/matrixcodes-api" }

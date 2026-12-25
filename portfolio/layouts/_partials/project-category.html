@@ -1,0 +1,8 @@
+<p class="mb-2 flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+  <span>{{ .category }}</span>
+  {{ range .technology }}
+  <span class="grid h-6 w-6 place-items-center rounded bg-white">
+    <img src="/technologies/{{ .slug }}.svg" width="16" height="16" alt="{{ .name }}" title="{{ .name }}" loading="lazy" decoding="async" class="h-4 w-4 object-contain">
+  </span>
+  {{ end }}
+</p>
