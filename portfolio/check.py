@@ -35,6 +35,8 @@ def check_page(root, relative, language, translation):
     assert {"main", "title", "services", "projects", "contact"} <= page.ids
     assert "https://github.com/mmatokovic" in page.links
     assert "https://misli.mmatokovic.dev/" in page.links
+    assert "https://mobilebloodclinic.ie/" in page.links
+    assert not {"https://thestination.com/", "https://github.com/mmatokovic/thestination", "https://github.com/mmatokovic/neving"} & set(page.links)
     assert "Ⰿ" not in file.read_text(encoding="utf-8")
     for link in page.links:
         url = urlsplit(link)

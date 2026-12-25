@@ -23,17 +23,11 @@ projects:
     links:
       - { label: "Web stranica", url: "https://venushotyoga.hr/" }
       - { label: "GitHub", url: "https://github.com/mmatokovic/venushotyoga" }
-  - name: "Thestination"
-    category: "Web stranica · Suradnja"
-    description: "Web stranica destinacijske agencije, razvijena u suradnji s Franjom Dumanovskim."
+  - name: "Mobile Blood Clinic"
+    category: "Web stranica · Squarespace"
+    description: "Web stranica irske službe za mobilno uzimanje uzoraka krvi, s pregledom usluga i rezervacijom termina."
     links:
-      - { label: "Web stranica", url: "https://thestination.com/" }
-      - { label: "GitHub", url: "https://github.com/mmatokovic/thestination" }
-  - name: "Neving"
-    category: "Web stranica · Hugo"
-    description: "Web stranica s pregledom projekata, izrađena u Hugu i Tailwind CSS-u."
-    links:
-      - { label: "GitHub", url: "https://github.com/mmatokovic/neving" }
+      - { label: "Web stranica", url: "https://mobilebloodclinic.ie/" }
   - name: "Fiskalizacija Java SDK"
     category: "Java · Open source"
     description: "Biblioteka za hrvatsku fiskalizaciju i validaciju eRačuna. Javno dostupan SDK."
