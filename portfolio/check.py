@@ -84,5 +84,5 @@ if __name__ == "__main__":
     assert not (root / "objave").exists()
     assert not (root / "en/posts").exists()
     assert not (root / "_redirects").exists()
-    assert "X-Robots-Tag: noindex" not in (root / "_headers").read_text()
+    assert "X-Robots-Tag: noindex" in (root / "_headers").read_text()
     print("Both portfolio languages, links, assets and isolation verified.")
