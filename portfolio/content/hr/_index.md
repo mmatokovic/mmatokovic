@@ -14,28 +14,29 @@ services:
     description: "Skripte, obrada podataka, praćenje javnih izvora i obavijesti koje zamjenjuju dosadne ručne procese."
   - name: "Tehnička pomoć i održavanje"
     description: "Dijagnostika, dorade postojećeg softvera, testiranje, CI/CD, Docker i pomoć oko objave aplikacije."
+skillsTitle: "Tehnologije"
 projectsTitle: "Odabrani projekti"
 projectsIntro: "Nekoliko javnih projekata i suradnji koji pokazuju različite stvari kojima se bavim."
+projectsOtherTitle: "Ostali projekti"
 projects:
   - name: "Venus Hot Yoga"
-    category: "Web stranica · Hugo"
+    preview: "/previews/venus-hot-yoga.webp"
+    category: "Web stranica"
+    technology: [{"name": "Hugo", "slug": "hugo"}, {"name": "Tailwind CSS", "slug": "tailwindcss"}]
     description: "Prezentacijska stranica s upravljanjem sadržajem za joga studio."
     links:
       - { label: "Web stranica", url: "https://venushotyoga.hr/" }
       - { label: "GitHub", url: "https://github.com/mmatokovic/venushotyoga" }
-  - name: "Thestination"
-    category: "Web stranica · Suradnja"
-    description: "Web stranica destinacijske agencije, razvijena u suradnji s Franjom Dumanovskim."
+  - name: "Mobile Blood Clinic"
+    preview: "/previews/mobile-blood-clinic.webp"
+    category: "Web stranica"
+    technology: [{"name": "Squarespace", "slug": "squarespace"}]
+    description: "Web stranica irske službe za mobilno uzimanje uzoraka krvi, s pregledom usluga i rezervacijom termina."
     links:
-      - { label: "Web stranica", url: "https://thestination.com/" }
-      - { label: "GitHub", url: "https://github.com/mmatokovic/thestination" }
-  - name: "Neving"
-    category: "Web stranica · Hugo"
-    description: "Web stranica s pregledom projekata, izrađena u Hugu i Tailwind CSS-u."
-    links:
-      - { label: "GitHub", url: "https://github.com/mmatokovic/neving" }
+      - { label: "Web stranica", url: "https://mobilebloodclinic.ie/" }
   - name: "Fiskalizacija Java SDK"
-    category: "Java · Open source"
+    category: "Open source"
+    technology: [{"name": "Java", "slug": "java"}, {"name": "Spring Boot", "slug": "spring"}]
     description: "Biblioteka za hrvatsku fiskalizaciju i validaciju eRačuna. Javno dostupan SDK."
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/fiskalizacija-java" }
@@ -45,7 +46,8 @@ projects:
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/hr-monitor" }
   - name: "Matrix Codes API"
-    category: "Kotlin · REST API"
+    category: "REST API"
+    technology: [{"name": "Kotlin", "slug": "kotlin"}]
     description: "API za generiranje i očitavanje QR kodova i barkodova."
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/matrixcodes-api" }

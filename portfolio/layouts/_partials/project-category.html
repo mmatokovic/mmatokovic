@@ -1,0 +1,6 @@
+<p class="mb-2 flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+  <span>{{ .category }}</span>
+  {{ range .technology }}
+    {{ partial "technology-icon.html" (dict "icon" . "size" 18 "classes" "h-[18px] w-[18px]") }}
+  {{ end }}
+</p>

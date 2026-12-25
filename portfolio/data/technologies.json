@@ -1,0 +1,88 @@
+{
+  "groups": [
+    {
+      "labels": {
+        "hr": "Backend i podaci",
+        "en": "Backend & data"
+      },
+      "icons": [
+        {
+          "name": "Java",
+          "slug": "java"
+        },
+        {
+          "name": "Spring Boot",
+          "slug": "spring"
+        },
+        {
+          "name": "Kotlin",
+          "slug": "kotlin"
+        },
+        {
+          "name": "Python",
+          "slug": "python"
+        },
+        {
+          "name": "Oracle Database",
+          "slug": "oracle"
+        },
+        {
+          "name": "PostgreSQL",
+          "slug": "postgresql"
+        }
+      ]
+    },
+    {
+      "labels": {
+        "hr": "Web i mobilni razvoj",
+        "en": "Web & mobile"
+      },
+      "icons": [
+        {
+          "name": "Hugo",
+          "slug": "hugo"
+        },
+        {
+          "name": "Tailwind CSS",
+          "slug": "tailwindcss"
+        },
+        {
+          "name": "Squarespace",
+          "slug": "squarespace"
+        },
+        {
+          "name": "Android",
+          "slug": "android"
+        }
+      ]
+    },
+    {
+      "labels": {
+        "hr": "DevOps i infrastruktura",
+        "en": "DevOps & infrastructure"
+      },
+      "icons": [
+        {
+          "name": "Docker",
+          "slug": "docker"
+        },
+        {
+          "name": "Kubernetes",
+          "slug": "kubernetes"
+        },
+        {
+          "name": "Red Hat OpenShift",
+          "slug": "redhatopenshift"
+        },
+        {
+          "name": "GitHub Actions",
+          "slug": "githubactions"
+        },
+        {
+          "name": "OpenTelemetry",
+          "slug": "opentelemetry"
+        }
+      ]
+    }
+  ]
+}
