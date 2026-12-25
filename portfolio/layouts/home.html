@@ -22,14 +22,14 @@
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="skills">
   <h2 id="skills" class="mb-2 text-2xl font-semibold tracking-tight">{{ .Params.skillsTitle }}</h2>
   <p class="mb-6 text-sm text-gray-600 dark:text-gray-400">{{ .Params.skillsIntro }}</p>
-  <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-    {{ range site.Data.technologies.groups }}
-    <div>
-      <h3 class="mb-3 text-sm font-medium">{{ index .labels $.Language.Lang }}</h3>
+  <div class="space-y-5">
+    {{ range hugo.Data.technologies.groups }}
+    <div class="sm:grid sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+      <h3 class="mb-2 text-sm font-medium sm:mb-0">{{ index .labels $.Language.Lang }}</h3>
       <ul class="flex flex-wrap gap-2">
         {{ range .icons }}
-        <li class="grid h-12 w-12 place-items-center rounded-lg border border-gray-100 bg-white dark:border-gray-700">
-          <img src="/technologies/{{ .slug }}.svg" width="32" height="32" alt="{{ .name }}" title="{{ .name }}" loading="lazy" decoding="async" class="h-8 w-8 object-contain">
+        <li class="grid h-10 w-10 place-items-center rounded-lg border border-gray-100 bg-white dark:border-gray-700">
+          <img src="/technologies/{{ .slug }}.svg" width="28" height="28" alt="{{ .name }}" title="{{ .name }}" loading="lazy" decoding="async" class="h-7 w-7 object-contain">
         </li>
         {{ end }}
       </ul>
