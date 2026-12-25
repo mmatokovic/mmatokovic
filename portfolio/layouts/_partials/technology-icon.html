@@ -2,7 +2,9 @@
 {{ $contrast := "" }}
 {{ if in (slice "rust" "openapiinitiative" "squarespace" "keycloak" "redhatopenshift" "linux" "gradle") $icon.slug }}
   {{ $contrast = "dark:invert" }}
-{{ else if eq $icon.slug "bash" }}
+{{ else if in (slice "bash" "helm") $icon.slug }}
+  {{ $contrast = "dark:grayscale dark:invert" }}
+{{ else if in (slice "java" "oracle" "microsoftsqlserver") $icon.slug }}
   {{ $contrast = "dark:brightness-200" }}
 {{ end }}
 <img src="/technologies/{{ $icon.slug }}.svg" width="{{ .size }}" height="{{ .size }}" alt="{{ $icon.name }}" title="{{ $icon.name }}" loading="lazy" decoding="async" class="block object-contain {{ .classes }} {{ $contrast }}">
