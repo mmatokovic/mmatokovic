@@ -52,7 +52,7 @@ def check_page(root, relative, language, translation):
     assert "https://github.com/mmatokovic" in page.links
     assert "https://misli.mmatokovic.dev/" in page.links
     assert "https://mobilebloodclinic.ie/" in page.links
-    groups = json.loads(Path("portfolio/data/technologies.json").read_text())["groups"]
+    groups = json.loads(Path("data/technologies.json").read_text())["groups"]
     expected = {
         f"/technologies/{icon['slug']}.svg": icon["name"]
         for group in groups for icon in group["icons"]
@@ -78,7 +78,7 @@ def check_page(root, relative, language, translation):
 
 
 if __name__ == "__main__":
-    root = Path("public-portfolio")
+    root = Path("public")
     check_page(root, "", "hr-HR", "/en/")
     check_page(root, "en/", "en-US", "/")
     assert not (root / "objave").exists()

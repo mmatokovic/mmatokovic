@@ -4,9 +4,9 @@ on:
   pull_request:
     paths:
       - .github/workflows/portfolio-previews.yml
-      - portfolio/capture.py
-      - portfolio/test_capture.py
-      - portfolio/preview-requirements.txt
+      - .github/scripts/capture.py
+      - .github/scripts/test_capture.py
+      - .github/scripts/preview-requirements.txt
   schedule:
     - cron: '17 6 * * 1'
   workflow_dispatch:
@@ -32,19 +32,19 @@ jobs:
       - name: Install Playwright and Chromium
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install -r portfolio/preview-requirements.txt
+          .venv/bin/pip install -r .github/scripts/preview-requirements.txt
           .venv/bin/python -m playwright install --with-deps chromium --only-shell
 
       - name: Verify change detection
-        run: .venv/bin/python -m unittest discover -s portfolio -p test_capture.py
+        run: .venv/bin/python -m unittest discover -s .github/scripts -p test_capture.py
 
       - name: Capture previews
-        run: .venv/bin/python portfolio/capture.py
+        run: .venv/bin/python .github/scripts/capture.py
 
       - name: Check for changes
         id: changes
         run: |
-          if [ -n "$(git status --porcelain -- portfolio/static/previews)" ]; then
+          if [ -n "$(git status --porcelain -- static/previews)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: portfolio-previews
-          path: portfolio/static/previews/*.webp
+          path: static/previews/*.webp
           if-no-files-found: error
           retention-days: 7
 
@@ -70,11 +70,11 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: portfolio-previews
-          path: portfolio/static/previews
+          path: static/previews
 
       - name: Commit changed previews
         run: |
-          git add -- portfolio/static/previews/venus-hot-yoga.webp portfolio/static/previews/mobile-blood-clinic.webp
+          git add -- static/previews/venus-hot-yoga.webp static/previews/mobile-blood-clinic.webp
           if git diff --cached --quiet; then
             exit 0
           fi

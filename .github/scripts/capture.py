@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
-PREVIEWS = Path(__file__).resolve().parent / "static" / "previews"
+PREVIEWS = Path(__file__).resolve().parents[2] / "static" / "previews"
 PROJECTS = (
     ("venus-hot-yoga", "https://venushotyoga.hr/", "venus"),
     ("mobile-blood-clinic", "https://mobilebloodclinic.ie/", "mobile blood clinic"),
