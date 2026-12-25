@@ -1,6 +1,6 @@
 # Technology icons
 
-Local SVGs from the [Devicon](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6) and [Simple Icons](https://github.com/simple-icons/simple-icons/tree/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480) projects. OpenAPI, Squarespace, Keycloak, OpenShift and Linux use Simple Icons; others use Devicon. All marks identify their respective technologies; no endorsement is implied.
+Local SVGs from the [Devicon](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6) and [Simple Icons](https://github.com/simple-icons/simple-icons/tree/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480) projects. Squarespace and OpenShift use Simple Icons; others use Devicon. All marks identify their respective technologies; no endorsement is implied.
 
 ## Devicon license
 

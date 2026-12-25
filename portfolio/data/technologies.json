@@ -2,8 +2,8 @@
   "groups": [
     {
       "labels": {
-        "hr": "Jezici",
-        "en": "Languages"
+        "hr": "Backend i podaci",
+        "en": "Backend & data"
       },
       "icons": [
         {
@@ -11,48 +11,16 @@
           "slug": "java"
         },
         {
-          "name": "Kotlin",
-          "slug": "kotlin"
-        },
-        {
-          "name": "C++",
-          "slug": "cplusplus"
-        },
-        {
-          "name": "Python",
-          "slug": "python"
-        },
-        {
-          "name": "JavaScript",
-          "slug": "javascript"
-        },
-        {
-          "name": "PHP",
-          "slug": "php"
-        },
-        {
-          "name": "Rust",
-          "slug": "rust"
-        },
-        {
-          "name": "Bash",
-          "slug": "bash"
-        }
-      ]
-    },
-    {
-      "labels": {
-        "hr": "Backend i podaci",
-        "en": "Backend & data"
-      },
-      "icons": [
-        {
           "name": "Spring Boot",
           "slug": "spring"
         },
         {
-          "name": "OpenAPI",
-          "slug": "openapiinitiative"
+          "name": "Kotlin",
+          "slug": "kotlin"
+        },
+        {
+          "name": "Python",
+          "slug": "python"
         },
         {
           "name": "Oracle Database",
@@ -61,22 +29,6 @@
         {
           "name": "PostgreSQL",
           "slug": "postgresql"
-        },
-        {
-          "name": "Microsoft SQL Server",
-          "slug": "microsoftsqlserver"
-        },
-        {
-          "name": "Liquibase",
-          "slug": "liquibase"
-        },
-        {
-          "name": "Supabase",
-          "slug": "supabase"
-        },
-        {
-          "name": "Keycloak",
-          "slug": "keycloak"
         }
       ]
     },
@@ -86,18 +38,6 @@
         "en": "Web & mobile"
       },
       "icons": [
-        {
-          "name": "HTML",
-          "slug": "html5"
-        },
-        {
-          "name": "CSS",
-          "slug": "css3"
-        },
-        {
-          "name": "Vue.js",
-          "slug": "vuejs"
-        },
         {
           "name": "Hugo",
           "slug": "hugo"
@@ -113,10 +53,6 @@
         {
           "name": "Android",
           "slug": "android"
-        },
-        {
-          "name": "Jetpack Compose",
-          "slug": "jetpackcompose"
         }
       ]
     },
@@ -126,26 +62,6 @@
         "en": "DevOps & infrastructure"
       },
       "icons": [
-        {
-          "name": "Git",
-          "slug": "git"
-        },
-        {
-          "name": "Apache Maven",
-          "slug": "maven"
-        },
-        {
-          "name": "Gradle",
-          "slug": "gradle"
-        },
-        {
-          "name": "GitHub Actions",
-          "slug": "githubactions"
-        },
-        {
-          "name": "Jenkins",
-          "slug": "jenkins"
-        },
         {
           "name": "Docker",
           "slug": "docker"
@@ -159,40 +75,12 @@
           "slug": "redhatopenshift"
         },
         {
-          "name": "Helm",
-          "slug": "helm"
+          "name": "GitHub Actions",
+          "slug": "githubactions"
         },
-        {
-          "name": "Linux",
-          "slug": "linux"
-        },
-        {
-          "name": "Netlify",
-          "slug": "netlify"
-        }
-      ]
-    },
-    {
-      "labels": {
-        "hr": "Observability",
-        "en": "Observability"
-      },
-      "icons": [
         {
           "name": "OpenTelemetry",
           "slug": "opentelemetry"
-        },
-        {
-          "name": "Prometheus",
-          "slug": "prometheus"
-        },
-        {
-          "name": "Grafana",
-          "slug": "grafana"
-        },
-        {
-          "name": "Elasticsearch",
-          "slug": "elasticsearch"
         }
       ]
     }

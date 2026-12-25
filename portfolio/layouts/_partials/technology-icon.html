@@ -1,10 +1,8 @@
 {{ $icon := .icon }}
 {{ $contrast := "" }}
-{{ if in (slice "rust" "openapiinitiative" "squarespace" "keycloak" "redhatopenshift" "linux" "gradle") $icon.slug }}
+{{ if in (slice "squarespace" "redhatopenshift") $icon.slug }}
   {{ $contrast = "dark:invert" }}
-{{ else if in (slice "bash" "helm") $icon.slug }}
-  {{ $contrast = "dark:grayscale dark:invert" }}
-{{ else if in (slice "java" "oracle" "microsoftsqlserver") $icon.slug }}
+{{ else if in (slice "java" "oracle") $icon.slug }}
   {{ $contrast = "dark:brightness-200" }}
 {{ end }}
 <img src="/technologies/{{ $icon.slug }}.svg" width="{{ .size }}" height="{{ .size }}" alt="{{ $icon.name }}" title="{{ $icon.name }}" loading="lazy" decoding="async" class="block object-contain {{ .classes }} {{ $contrast }}">

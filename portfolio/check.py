@@ -12,11 +12,14 @@ class Page(HTMLParser):
         self.canonicals = []
         self.previews = {}
         self.technology = {}
+        self.language_links = []
         self.lang = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "a" and attrs.get("hreflang"):
+            self.language_links.append(attrs)
         if tag == "html":
             self.lang = attrs.get("lang")
         if "id" in attrs:
@@ -38,6 +41,12 @@ def check_page(root, relative, language, translation):
     assert page.lang == language
     assert page.canonicals == [f"https://mmatokovic.dev/{relative}"]
     assert translation in page.links
+    assert any(
+        link.get("href") == translation
+        and link.get("title")
+        and link.get("lang") == link.get("hreflang")
+        for link in page.language_links
+    )
     assert "mailto:me@mmatokovic.dev" in page.links
     assert {"main", "title", "services", "skills", "projects", "contact"} <= page.ids
     assert "https://github.com/mmatokovic" in page.links
