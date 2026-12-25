@@ -1,0 +1,80 @@
+name: Portfolio previews
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/portfolio-previews.yml
+      - portfolio/capture.py
+      - portfolio/preview-requirements.txt
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-previews-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install Playwright and Chromium
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r portfolio/preview-requirements.txt
+          .venv/bin/python -m playwright install --with-deps chromium --only-shell
+
+      - name: Capture previews
+        run: .venv/bin/python portfolio/capture.py
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- portfolio/static/previews)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-previews
+          path: portfolio/static/previews/*.webp
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.capture.outputs.changed == 'true'
+    needs: capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: portfolio-previews
+          path: portfolio/static/previews
+
+      - name: Commit changed previews
+        run: |
+          git add -- portfolio/static/previews/venus-hot-yoga.webp portfolio/static/previews/mobile-blood-clinic.webp
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh portfolio previews"
+          git push origin HEAD:main
