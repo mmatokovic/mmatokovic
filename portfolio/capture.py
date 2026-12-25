@@ -29,6 +29,11 @@ def capture(browser, url, expected):
         if urlsplit(page.url).hostname not in {host, f"www.{host}"}:
             raise RuntimeError(f"Unexpected redirect from {url}: {page.url}")
         page.locator("body").wait_for(state="visible")
+        if host == "venushotyoga.hr":
+            reject = page.locator('button[data-consent="denied"]')
+            if reject.is_visible():
+                reject.click()
+                reject.wait_for(state="hidden")
         page.evaluate("document.fonts.ready")
         if expected not in (page.title() + " " + page.locator("body").inner_text()).casefold():
             raise RuntimeError(f"Unexpected page content from {url}")
@@ -51,7 +56,7 @@ def materially_changed(previous, current):
         old_small = old.convert("RGB").resize((240, 150))
         new_small = new.convert("RGB").resize((240, 150))
         difference = ImageChops.difference(old_small, new_small)
-        return max(ImageStat.Stat(difference).mean) >= 1.0
+        return max(ImageStat.Stat(difference).mean) > 1.0
 
 
 def main():

@@ -9,6 +9,7 @@ class Page(HTMLParser):
         self.links = []
         self.ids = set()
         self.canonicals = []
+        self.previews = {}
         self.lang = None
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -20,6 +21,8 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonicals.append(attrs.get("href"))
+        if tag == "img" and attrs.get("src", "").startswith("/previews/"):
+            self.previews[attrs["src"]] = attrs
         for key in ("href", "src"):
             if key in attrs:
                 self.links.append(attrs[key])
@@ -36,6 +39,16 @@ def check_page(root, relative, language, translation):
     assert "https://github.com/mmatokovic" in page.links
     assert "https://misli.mmatokovic.dev/" in page.links
     assert "https://mobilebloodclinic.ie/" in page.links
+    assert set(page.previews) == {
+        "/previews/venus-hot-yoga.webp",
+        "/previews/mobile-blood-clinic.webp",
+    }
+    for preview, attrs in page.previews.items():
+        assert attrs["width"] == "960" and attrs["height"] == "600"
+        assert attrs["loading"] == "lazy" and "alt" in attrs
+        data = (root / preview.lstrip("/")).read_bytes()
+        assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+        assert 1024 < len(data) < 250_000
     assert not {"https://thestination.com/", "https://github.com/mmatokovic/thestination", "https://github.com/mmatokovic/neving"} & set(page.links)
     assert "Ⰿ" not in file.read_text(encoding="utf-8")
     for link in page.links:

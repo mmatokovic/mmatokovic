@@ -22,20 +22,45 @@
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="projects">
   <h2 id="projects" class="mb-2 text-2xl font-semibold tracking-tight">{{ .Params.projectsTitle }}</h2>
   <p class="mb-6 text-sm text-gray-600 dark:text-gray-400">{{ .Params.projectsIntro }}</p>
-  <div class="grid gap-4 sm:grid-cols-2">
+  <div class="grid gap-5 sm:grid-cols-2">
     {{ range .Params.projects }}
-    <article class="rounded-lg border border-gray-200 p-5 dark:border-gray-800">
-      <p class="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ .category }}</p>
-      <h3 class="text-lg font-semibold">{{ .name }}</h3>
-      <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
-      <div class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
+    {{ if .preview }}
+    {{ $website := index .links 0 }}
+    <article class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
+      <a href="{{ $website.url }}" aria-label="{{ .name }}: {{ $website.label }}" class="block border-b border-gray-200 dark:border-gray-800">
+        <img src="{{ .preview }}" width="960" height="600" alt="" loading="lazy" decoding="async" class="block h-auto w-full">
+      </a>
+      <div class="p-5">
+        <p class="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ .category }}</p>
+        <h3 class="text-lg font-semibold">{{ .name }}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
+        <div class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
+          {{ range .links }}
+          <a href="{{ .url }}" class="underline underline-offset-4">{{ .label }} ↗</a>
+          {{ end }}
+        </div>
+      </div>
+    </article>
+    {{ end }}
+    {{ end }}
+  </div>
+  <h3 class="mt-10 mb-3 text-lg font-semibold">{{ .Params.projectsOtherTitle }}</h3>
+  <ul class="divide-y divide-gray-200 dark:divide-gray-800">
+    {{ range .Params.projects }}
+    {{ if not .preview }}
+    <li class="py-4">
+      <p class="mb-1 text-xs font-medium text-gray-500 dark:text-gray-400">{{ .category }}</p>
+      <h4 class="font-semibold">{{ .name }}</h4>
+      <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
+      <div class="mt-2 flex flex-wrap gap-4 text-sm font-medium">
         {{ range .links }}
         <a href="{{ .url }}" class="underline underline-offset-4">{{ .label }} ↗</a>
         {{ end }}
       </div>
-    </article>
+    </li>
     {{ end }}
-  </div>
+    {{ end }}
+  </ul>
   <a class="mt-6 inline-block text-sm font-medium underline underline-offset-4" href="https://github.com/mmatokovic">{{ .Params.githubLink }} ↗</a>
 </section>
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="contact">

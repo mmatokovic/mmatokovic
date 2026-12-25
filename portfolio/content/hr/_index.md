@@ -16,14 +16,17 @@ services:
     description: "Dijagnostika, dorade postojećeg softvera, testiranje, CI/CD, Docker i pomoć oko objave aplikacije."
 projectsTitle: "Odabrani projekti"
 projectsIntro: "Nekoliko javnih projekata i suradnji koji pokazuju različite stvari kojima se bavim."
+projectsOtherTitle: "Ostali projekti"
 projects:
   - name: "Venus Hot Yoga"
+    preview: "/previews/venus-hot-yoga.webp"
     category: "Web stranica · Hugo"
     description: "Prezentacijska stranica s upravljanjem sadržajem za joga studio."
     links:
       - { label: "Web stranica", url: "https://venushotyoga.hr/" }
       - { label: "GitHub", url: "https://github.com/mmatokovic/venushotyoga" }
   - name: "Mobile Blood Clinic"
+    preview: "/previews/mobile-blood-clinic.webp"
     category: "Web stranica · Squarespace"
     description: "Web stranica irske službe za mobilno uzimanje uzoraka krvi, s pregledom usluga i rezervacijom termina."
     links:

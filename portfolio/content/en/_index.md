@@ -16,14 +16,17 @@ services:
     description: "Troubleshooting, improvements to existing software, testing, CI/CD, Docker and help shipping an application."
 projectsTitle: "Selected work"
 projectsIntro: "A few public projects and collaborations across the different areas I work in."
+projectsOtherTitle: "Other projects"
 projects:
   - name: "Venus Hot Yoga"
+    preview: "/previews/venus-hot-yoga.webp"
     category: "Website · Hugo"
     description: "A content-managed website for a yoga studio."
     links:
       - { label: "Website", url: "https://venushotyoga.hr/" }
       - { label: "GitHub", url: "https://github.com/mmatokovic/venushotyoga" }
   - name: "Mobile Blood Clinic"
+    preview: "/previews/mobile-blood-clinic.webp"
     category: "Website · Squarespace"
     description: "A website for a mobile blood collection service in Ireland, presenting services and appointment booking."
     links:

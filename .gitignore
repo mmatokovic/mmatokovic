@@ -11,3 +11,6 @@ hugo_stats.json
 /public-portfolio/
 /resources-portfolio/
 /portfolio/assets/jsconfig.json
+
+/.venv/
+/portfolio/__pycache__/

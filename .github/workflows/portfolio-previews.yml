@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/portfolio-previews.yml
       - portfolio/capture.py
+      - portfolio/test_capture.py
       - portfolio/preview-requirements.txt
   schedule:
     - cron: '17 6 * * 1'
@@ -33,6 +34,9 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install -r portfolio/preview-requirements.txt
           .venv/bin/python -m playwright install --with-deps chromium --only-shell
+
+      - name: Verify change detection
+        run: .venv/bin/python -m unittest discover -s portfolio -p test_capture.py
 
       - name: Capture previews
         run: .venv/bin/python portfolio/capture.py
