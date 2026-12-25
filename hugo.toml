@@ -2,11 +2,6 @@ baseURL = 'https://mmatokovic.dev/'
 title = 'Mislav Matoković'
 defaultContentLanguage = 'hr'
 theme = 'sleeve'
-layoutDir = 'portfolio/layouts'
-assetDir = 'portfolio/assets'
-staticDir = ['portfolio/static']
-publishDir = 'public-portfolio'
-resourceDir = 'resources-portfolio'
 enableRobotsTXT = true
 disableKinds = ['taxonomy', 'term', 'RSS']
 
@@ -22,7 +17,7 @@ disableKinds = ['taxonomy', 'term', 'RSS']
 [languages.hr]
   locale = 'hr-HR'
   label = 'Hrvatski'
-  contentDir = 'portfolio/content/hr'
+  contentDir = 'content/hr'
   weight = 1
   [languages.hr.params]
     description = 'Mislav Matoković — izrada web stranica, aplikacija, automatizacija i IT integracija.'
@@ -30,7 +25,7 @@ disableKinds = ['taxonomy', 'term', 'RSS']
 [languages.en]
   locale = 'en-US'
   label = 'English'
-  contentDir = 'portfolio/content/en'
+  contentDir = 'content/en'
   weight = 2
   [languages.en.params]
     description = 'Mislav Matoković — websites, applications, automation and IT integrations.'
@@ -39,10 +34,10 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   [module.hugoVersion]
     min = '0.168.0'
   [[module.mounts]]
-    source = 'portfolio/data'
+    source = 'data'
     target = 'data'
   [[module.mounts]]
-    source = 'portfolio/assets'
+    source = 'assets'
     target = 'assets'
   [[module.mounts]]
     source = 'hugo_stats.json'
@@ -55,7 +50,7 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   source = 'assets/notwatching/hugo_stats\\.json'
   target = 'css'
 [[build.cachebusters]]
-  source = 'portfolio/layouts/.*'
+  source = 'layouts/.*'
   target = 'css'
 
 [markup.goldmark.parser]

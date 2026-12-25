@@ -8,9 +8,5 @@
 hugo_stats.json
 /assets/jsconfig.json
 
-/public-portfolio/
-/resources-portfolio/
-/portfolio/assets/jsconfig.json
-
 /.venv/
-/portfolio/__pycache__/
+/.github/scripts/__pycache__/

@@ -35,17 +35,8 @@ jobs:
           curl -fsSL "$BASE/hugo_${HUGO_VERSION}_checksums.txt" | grep " $DEB\$" | sha256sum -c -
           sudo dpkg -i "$DEB"
 
-
-      - name: Verify root and package configuration
-        run: |
-          cmp netlify.toml portfolio/netlify.toml
-          cmp hugo.toml portfolio/hugo.toml
-
-      - name: Build portfolio using the default Hugo configuration
+      - name: Build portfolio
         run: hugo --gc --minify --panicOnWarning
 
-      - name: Build portfolio
-        run: hugo --config portfolio/hugo.toml --gc --minify --panicOnWarning
-
       - name: Verify portfolio
-        run: python3 portfolio/check.py
+        run: python3 .github/scripts/check.py

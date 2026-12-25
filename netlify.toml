@@ -1,14 +1,14 @@
 [build]
-  publish = "public-portfolio"
-  command = "hugo --config portfolio/hugo.toml --gc --minify --panicOnWarning"
+  publish = "public"
+  command = "hugo --gc --minify --panicOnWarning"
 
 [build.environment]
   HUGO_VERSION = "0.168.0"
 
 [context.branch-deploy]
   environment = { HUGO_ENVIRONMENT = "preview" }
-  command = "hugo --config portfolio/hugo.toml --gc --minify --panicOnWarning -b $DEPLOY_PRIME_URL"
+  command = "hugo --gc --minify --panicOnWarning -b $DEPLOY_PRIME_URL"
 
 [context.deploy-preview]
   environment = { HUGO_ENVIRONMENT = "preview" }
-  command = "hugo --config portfolio/hugo.toml --gc --minify --panicOnWarning -b $DEPLOY_PRIME_URL"
+  command = "hugo --gc --minify --panicOnWarning -b $DEPLOY_PRIME_URL"
