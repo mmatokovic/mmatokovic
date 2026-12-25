@@ -22,14 +22,14 @@
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="skills">
   <h2 id="skills" class="mb-2 text-2xl font-semibold tracking-tight">{{ .Params.skillsTitle }}</h2>
   <p class="mb-6 text-sm text-gray-600 dark:text-gray-400">{{ .Params.skillsIntro }}</p>
-  <div class="space-y-5">
+  <div class="divide-y divide-gray-100 dark:divide-gray-800">
     {{ range hugo.Data.technologies.groups }}
-    <div class="sm:grid sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
-      <h3 class="mb-2 text-sm font-medium sm:mb-0">{{ index .labels $.Language.Lang }}</h3>
-      <ul class="flex flex-wrap gap-2">
+    <div class="py-4 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+      <h3 class="mb-3 text-xs font-medium uppercase tracking-wide text-gray-500 sm:mb-0 dark:text-gray-400">{{ index .labels $.Language.Lang }}</h3>
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-3">
         {{ range .icons }}
-        <li class="grid h-10 w-10 place-items-center rounded-lg border border-gray-100 bg-white dark:border-gray-700">
-          <img src="/technologies/{{ .slug }}.svg" width="28" height="28" alt="{{ .name }}" title="{{ .name }}" loading="lazy" decoding="async" class="h-7 w-7 object-contain">
+        <li class="grid h-9 w-9 place-items-center">
+          {{ partial "technology-icon.html" (dict "icon" . "size" 32 "classes" "h-8 w-8") }}
         </li>
         {{ end }}
       </ul>
