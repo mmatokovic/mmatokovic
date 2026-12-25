@@ -28,13 +28,21 @@ jobs:
 
       - name: Install Hugo
         run: |
-          HUGO_VERSION=$(sed -n 's/^ *HUGO_VERSION = "\(.*\)"/\1/p' portfolio/netlify.toml)
+          HUGO_VERSION=$(sed -n 's/^ *HUGO_VERSION = "\(.*\)"/\1/p' netlify.toml)
           BASE="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
           DEB="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           curl -fsSL -o "$DEB" "$BASE/$DEB"
           curl -fsSL "$BASE/hugo_${HUGO_VERSION}_checksums.txt" | grep " $DEB\$" | sha256sum -c -
           sudo dpkg -i "$DEB"
 
+
+      - name: Verify root and package configuration
+        run: |
+          cmp netlify.toml portfolio/netlify.toml
+          cmp hugo.toml portfolio/hugo.toml
+
+      - name: Build portfolio using the default Hugo configuration
+        run: hugo --gc --minify --panicOnWarning
 
       - name: Build portfolio
         run: hugo --config portfolio/hugo.toml --gc --minify --panicOnWarning

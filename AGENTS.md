@@ -19,7 +19,7 @@ hugo --config portfolio/hugo.toml --gc --minify --panicOnWarning
 python3 portfolio/check.py
 ```
 
-Netlify imports this repository on `main`, uses the repository root as the base and `portfolio` as the package directory. The sole Netlify config is `portfolio/netlify.toml`, which pins Hugo and publishes `public-portfolio`.
+Netlify imports this repository on `main`, uses the repository root as the base and `portfolio` as the package directory. The root `netlify.toml` and `hugo.toml` mirror the portfolio package configuration for compatibility with the existing Netlify production and preview build settings. CI checks the files stay identical; both Hugo commands publish `public-portfolio`.
 
 ## Preview screenshots
 
