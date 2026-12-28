@@ -22,6 +22,9 @@ class Page(HTMLParser):
         self.schema_text = None
         self.h1_count = 0
         self.favicons = []
+        self.stylesheets = []
+        self.theme_icons = set()
+        self.theme_toggles = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
@@ -31,6 +34,12 @@ class Page(HTMLParser):
             self.anchors.append(self.anchor)
         if tag == "svg" and self.anchor is not None and "i-external" in attrs.get("class", "").split():
             self.anchor["icons"].append(attrs)
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.stylesheets.append(attrs.get("href"))
+        if "data-theme-icon" in attrs:
+            self.theme_icons.add(attrs["data-theme-icon"])
+        if tag == "button" and "data-theme-toggle" in attrs:
+            self.theme_toggles.append(attrs)
         if tag == "a" and attrs.get("hreflang"):
             self.language_links.append(attrs)
         if tag == "html":
@@ -81,6 +90,14 @@ def check_page(root, relative, language, translation):
     canonical = f"https://mmatokovic.dev/{relative}"
     assert page.canonicals == [canonical]
     assert page.h1_count == 1
+    assert page.theme_icons == {"moon", "sun"}
+    assert len(page.theme_toggles) == 1
+    assert page.theme_toggles[0]["aria-pressed"] == "false"
+    assert len(page.stylesheets) == 1
+    css = (root / page.stylesheets[0].lstrip("/")).read_text()
+    assert "@view-transition" in css
+    assert "navigation:auto" in "".join(css.split())
+    assert "prefers-reduced-motion" in css
     assert page.meta["robots"] == "noindex"
     assert page.meta["description"]
     assert page.meta["og:url"] == canonical
@@ -112,6 +129,7 @@ def check_page(root, relative, language, translation):
     assert translation in page.links
     assert any(
         link.get("href") == translation
+        and "data-language-switch" in link
         and link.get("title")
         and link.get("lang") == link.get("hreflang")
         for link in page.language_links
