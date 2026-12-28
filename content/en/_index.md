@@ -51,17 +51,18 @@ projects:
     description: "An API for generating and decoding QR codes and barcodes."
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/matrixcodes-api" }
-  - name: "BookDrop"
-    category: "Web application · Open source"
-    description: "A self-hostable ebook transfer tool, forked from send2ereader."
+  - name: "Pantrio"
+    category: "Android app · Backend"
+    technology: [{"name": "Kotlin", "slug": "kotlin"}, {"name": "Android", "slug": "android"}, {"name": "Java", "slug": "java"}, {"name": "Spring Boot", "slug": "spring"}]
+    description: "A household inventory app for tracking groceries and expiration dates and reducing food waste. In development."
     links:
-      - { label: "GitHub", url: "https://github.com/mmatokovic/book-drop" }
-  - name: "Misli and Sleeve"
-    category: "Personal blog · Theme"
-    description: "A blog on history, art and science, and a minimalist open-source Hugo theme."
+      - { label: "GitHub", url: "https://github.com/mmatokovic/pantrio" }
+  - name: "Sleeve"
+    category: "Hugo theme · Open source"
+    technology: [{"name": "Hugo", "slug": "hugo"}, {"name": "Tailwind CSS", "slug": "tailwindcss"}]
+    description: "A minimalist Hugo theme for personal websites and blogs."
     links:
-      - { label: "Misli", url: "https://misli.mmatokovic.dev/" }
-      - { label: "Sleeve", url: "https://github.com/mmatokovic/sleeve" }
+      - { label: "GitHub", url: "https://github.com/mmatokovic/sleeve" }
 githubLink: "More projects on GitHub"
 contactTitle: "Have an idea? Let’s talk."
 contactText: "Need a website, help with an existing system, automation or something else? Send me a short description and we can work out what makes sense. For larger projects, we can also discuss involving other specialists."
