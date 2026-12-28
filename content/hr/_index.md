@@ -51,17 +51,18 @@ projects:
     description: "API za generiranje i očitavanje QR kodova i barkodova."
     links:
       - { label: "GitHub", url: "https://github.com/mmatokovic/matrixcodes-api" }
-  - name: "BookDrop"
-    category: "Web aplikacija · Open source"
-    description: "Self-hosted alat za slanje e-knjiga na čitače, nastao kao fork projekta send2ereader."
+  - name: "Pantrio"
+    category: "Android aplikacija · Backend"
+    technology: [{"name": "Kotlin", "slug": "kotlin"}, {"name": "Android", "slug": "android"}, {"name": "Java", "slug": "java"}, {"name": "Spring Boot", "slug": "spring"}]
+    description: "Aplikacija za upravljanje kućnim zalihama, praćenje namirnica i rokova trajanja te smanjenje bacanja hrane. U razvoju."
     links:
-      - { label: "GitHub", url: "https://github.com/mmatokovic/book-drop" }
-  - name: "Misli i Sleeve"
-    category: "Osobni blog · Tema"
-    description: "Blog o povijesti, umjetnosti i znanosti te minimalistička, otvorena Hugo tema."
+      - { label: "GitHub", url: "https://github.com/mmatokovic/pantrio" }
+  - name: "Sleeve"
+    category: "Hugo tema · Open source"
+    technology: [{"name": "Hugo", "slug": "hugo"}, {"name": "Tailwind CSS", "slug": "tailwindcss"}]
+    description: "Minimalistička Hugo tema za osobne web stranice i blogove."
     links:
-      - { label: "Misli", url: "https://misli.mmatokovic.dev/" }
-      - { label: "Sleeve", url: "https://github.com/mmatokovic/sleeve" }
+      - { label: "GitHub", url: "https://github.com/mmatokovic/sleeve" }
 githubLink: "Više projekata na GitHubu"
 contactTitle: "Imate ideju? Razgovarajmo."
 contactText: "Trebate novu web stranicu, pomoć s postojećim sustavom, automatizaciju ili nešto sasvim drugo? Pošaljite mi kratak opis i dogovorit ćemo što ima smisla napraviti. Za veće projekte možemo razgovarati i o uključivanju drugih stručnjaka."

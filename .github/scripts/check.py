@@ -61,7 +61,8 @@ def check_page(root, relative, language, translation):
     assert "mailto:me@mmatokovic.dev" in page.links
     assert {"main", "title", "services", "skills", "projects", "contact"} <= page.ids
     assert "https://github.com/mmatokovic" in page.links
-    assert "https://misli.mmatokovic.dev/" in page.links
+    assert "https://github.com/mmatokovic/pantrio" in page.links
+    assert "https://github.com/mmatokovic/sleeve" in page.links
     assert "https://mobilebloodclinic.ie/" in page.links
     groups = json.loads(Path("data/technologies.json").read_text())["groups"]
     expected = {
@@ -82,6 +83,8 @@ def check_page(root, relative, language, translation):
     assert not {"https://thestination.com/", "https://github.com/mmatokovic/thestination", "https://github.com/mmatokovic/neving"} & set(page.links)
     html = file.read_text(encoding="utf-8")
     assert "Ⰿ" not in html and "↗" not in html
+    assert "Pantrio" in html and "Sleeve" in html
+    assert not any(name in html for name in ("Misli", "BookDrop", "misli.mmatokovic.dev", "github.com/mmatokovic/book-drop", "github.com/mmatokovic/pantrio-mobile"))
     for anchor in page.anchors:
         attrs = anchor["attributes"]
         url = urlsplit(attrs.get("href", ""))
