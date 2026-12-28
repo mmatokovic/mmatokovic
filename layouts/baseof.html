@@ -14,13 +14,12 @@
     <header class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 py-6 dark:border-gray-800">
       <a href="{{ site.Home.RelPermalink }}" class="font-semibold tracking-tight">{{ site.Title }}</a>
       <div class="flex items-center gap-2">
-        <button type="button" data-theme-toggle class="rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+        <button type="button" data-theme-toggle aria-pressed="false" class="rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
           <span class="sr-only">{{ T "toggleDarkMode" }}</span>
-          <span class="dark:hidden">{{ partial "utils/icon" (dict "name" "moon" "attributes" "height=22") }}</span>
-          <span class="hidden dark:inline">{{ partial "utils/icon" (dict "name" "sun" "attributes" "height=22") }}</span>
+          {{ partial "controls/theme-icons.html" . }}
         </button>
         {{ range .Translations }}
-        <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}" class="block rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+        <a data-language-switch href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}" class="block rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
           <span class="sr-only">{{ .Language.Label }}</span>
           {{ partial "utils/icon" (dict "name" "language" "attributes" "height=24") }}
         </a>

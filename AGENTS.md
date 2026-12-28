@@ -21,6 +21,8 @@ python3 .github/scripts/check.py
 
 Netlify imports this repository on `main`, uses the repository root as the base and leaves the package directory blank. The root `netlify.toml` pins Hugo and publishes `public/`.
 
+Header interactions and reduced motion are verified with Playwright during the build. Use Sleeve's shared controls partials; do not duplicate animation CSS in the portfolio.
+
 Production intentionally uses `noindex`. The build verifies the Schema.org graph, social metadata, security headers and responsive assets. Lighthouse CI audits both languages in mobile and desktop mode with the production headers served locally; do not lower quality gates to conceal regressions.
 
 ## Preview screenshots

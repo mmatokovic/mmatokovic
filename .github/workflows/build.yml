@@ -41,6 +41,13 @@ jobs:
       - name: Verify portfolio
         run: python3 .github/scripts/check.py
 
+      - name: Verify header controls in Chromium
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r .github/scripts/preview-requirements.txt
+          .venv/bin/python -m playwright install --with-deps chromium --only-shell
+          .venv/bin/python .github/scripts/test_controls.py
+
       - name: Lighthouse quality gates (mobile and desktop)
         run: |
           hugo --gc --minify --panicOnWarning --baseURL http://127.0.0.1:8080/
