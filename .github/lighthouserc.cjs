@@ -26,7 +26,7 @@ module.exports = {
     },
     upload: {
       target: 'filesystem',
-      outputDir: '.lighthouseci-reports/' + (desktop ? 'desktop' : 'mobile'),
+      outputDir: 'lighthouse-reports/' + (desktop ? 'desktop' : 'mobile'),
     },
   },
 };

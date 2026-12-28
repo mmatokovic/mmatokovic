@@ -12,4 +12,4 @@ hugo_stats.json
 /.github/scripts/__pycache__/
 
 .lighthouseci/
-.lighthouseci-reports/
+lighthouse-reports/
