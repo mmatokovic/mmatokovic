@@ -7,9 +7,11 @@ disableKinds = ['taxonomy', 'term', 'RSS']
 
 [params]
   turbo = false
+  favicon = '/favicon.svg'
   [params.author]
     name = 'Mislav Matoković'
     email = 'me@mmatokovic.dev'
+    github = 'https://github.com/mmatokovic'
   [params.copyright]
     name = 'Mislav Matoković'
     url = 'https://github.com/mmatokovic'
@@ -20,6 +22,7 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   contentDir = 'content/hr'
   weight = 1
   [languages.hr.params]
+    jobTitle = 'Softverski inženjer'
     description = 'Mislav Matoković — izrada web stranica, aplikacija, automatizacija i IT integracija.'
 
 [languages.en]
@@ -28,6 +31,7 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   contentDir = 'content/en'
   weight = 2
   [languages.en.params]
+    jobTitle = 'Software engineer'
     description = 'Mislav Matoković — websites, applications, automation and IT integrations.'
 
 [module]
@@ -39,6 +43,9 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   [[module.mounts]]
     source = 'assets'
     target = 'assets'
+  [[module.mounts]]
+    source = 'static/previews'
+    target = 'assets/previews'
   [[module.mounts]]
     source = 'hugo_stats.json'
     target = 'assets/notwatching/hugo_stats.json'

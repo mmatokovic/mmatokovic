@@ -10,3 +10,6 @@ hugo_stats.json
 
 /.venv/
 /.github/scripts/__pycache__/
+
+.lighthouseci/
+lighthouse-reports/

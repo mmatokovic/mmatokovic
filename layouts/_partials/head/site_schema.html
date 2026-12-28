@@ -1,0 +1,40 @@
+{{- if .IsHome }}
+  {{- $root := (index .AllTranslations 0).Permalink }}
+  {{- $websiteID := printf "%s#website" $root }}
+  {{- $personID := printf "%s#person" $root }}
+  {{- $languages := slice }}
+  {{- range .AllTranslations }}{{ $languages = $languages | append .Language.Locale }}{{ end }}
+  {{- $skills := slice }}
+  {{- range hugo.Data.technologies.groups }}
+    {{- range .icons }}{{ $skills = $skills | append .name }}{{ end }}
+  {{- end }}
+  {{- $person := dict
+    "@type" "Person"
+    "@id" $personID
+    "name" site.Params.author.name
+    "url" $root
+    "jobTitle" site.Params.jobTitle
+    "sameAs" (slice site.Params.author.github)
+    "knowsAbout" $skills
+  }}
+  {{- $website := dict
+    "@type" "WebSite"
+    "@id" $websiteID
+    "url" $root
+    "name" site.Title
+    "inLanguage" $languages
+    "publisher" (dict "@id" $personID)
+  }}
+  {{- $page := dict
+    "@type" "ProfilePage"
+    "@id" (printf "%s#profile" .Permalink)
+    "url" .Permalink
+    "name" site.Title
+    "description" site.Params.description
+    "inLanguage" site.Language.Locale
+    "isPartOf" (dict "@id" $websiteID)
+    "mainEntity" (dict "@id" $personID)
+  }}
+  {{- $schema := dict "@context" "https://schema.org" "@graph" (slice $person $website $page) }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end }}

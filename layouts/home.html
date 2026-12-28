@@ -28,7 +28,7 @@
     {{ $website := index .links 0 }}
     <article class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
       <a href="{{ $website.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}: {{ $website.label }} ({{ T "opensInNewTab" }})" class="relative block border-b border-gray-200 dark:border-gray-800">
-        <img src="{{ .preview }}" width="960" height="600" alt="" loading="lazy" decoding="async" class="block h-auto w-full">
+        {{ partial "project-preview.html" .preview }}
         <span class="absolute top-2 right-2 rounded bg-white/90 p-1.5 dark:bg-gray-900/90">{{ partial "external-link-icon.html" . }}</span>
       </a>
       <div class="p-5">
@@ -36,8 +36,9 @@
         <h3 class="text-lg font-semibold">{{ .name }}</h3>
         <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
         <div class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
+          {{ $project := . }}
           {{ range .links }}
-          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $project.name }}: {{ .label }} ({{ T "opensInNewTab" }})" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
           {{ end }}
         </div>
       </div>
@@ -54,8 +55,9 @@
       <h4 class="font-semibold">{{ .name }}</h4>
       <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
       <div class="mt-2 flex flex-wrap gap-4 text-sm font-medium">
+        {{ $project := . }}
         {{ range .links }}
-        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $project.name }}: {{ .label }} ({{ T "opensInNewTab" }})" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
         {{ end }}
       </div>
     </li>

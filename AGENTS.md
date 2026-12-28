@@ -21,9 +21,11 @@ python3 .github/scripts/check.py
 
 Netlify imports this repository on `main`, uses the repository root as the base and leaves the package directory blank. The root `netlify.toml` pins Hugo and publishes `public/`.
 
+Production intentionally uses `noindex`. The build verifies the Schema.org graph, social metadata, security headers and responsive assets. Lighthouse CI audits both languages in mobile and desktop mode with the production headers served locally; do not lower quality gates to conceal regressions.
+
 ## Preview screenshots
 
-The `Portfolio previews` workflow captures 960 × 600 WebP files weekly and commits only material changes. It preserves previous images when capture fails.
+The `Portfolio previews` workflow captures 960 × 600 WebP files weekly and commits only material changes. It preserves previous images when capture fails. Hugo derives 480px and 768px responsive WebP variants at build time from the original screenshots; do not commit generated variants.
 
 ```sh
 python3 -m venv .venv
