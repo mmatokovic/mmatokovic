@@ -27,8 +27,9 @@
     {{ if .preview }}
     {{ $website := index .links 0 }}
     <article class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
-      <a href="{{ $website.url }}" aria-label="{{ .name }}: {{ $website.label }}" class="block border-b border-gray-200 dark:border-gray-800">
+      <a href="{{ $website.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}: {{ $website.label }} ({{ T "opensInNewTab" }})" class="relative block border-b border-gray-200 dark:border-gray-800">
         <img src="{{ .preview }}" width="960" height="600" alt="" loading="lazy" decoding="async" class="block h-auto w-full">
+        <span class="absolute top-2 right-2 rounded bg-white/90 p-1.5 dark:bg-gray-900/90">{{ partial "external-link-icon.html" . }}</span>
       </a>
       <div class="p-5">
         {{ partial "project-category.html" . }}
@@ -36,7 +37,7 @@
         <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
         <div class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
           {{ range .links }}
-          <a href="{{ .url }}" class="underline underline-offset-4">{{ .label }} ↗</a>
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
           {{ end }}
         </div>
       </div>
@@ -54,14 +55,14 @@
       <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
       <div class="mt-2 flex flex-wrap gap-4 text-sm font-medium">
         {{ range .links }}
-        <a href="{{ .url }}" class="underline underline-offset-4">{{ .label }} ↗</a>
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
         {{ end }}
       </div>
     </li>
     {{ end }}
     {{ end }}
   </ul>
-  <a class="mt-6 inline-block text-sm font-medium underline underline-offset-4" href="https://github.com/mmatokovic">{{ .Params.githubLink }} ↗</a>
+  <a class="mt-6 inline-block text-sm font-medium underline underline-offset-4" href="https://github.com/mmatokovic" target="_blank" rel="noopener noreferrer">{{ .Params.githubLink }}{{ partial "external-link-icon.html" . }}</a>
 </section>
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="skills">
   <h2 id="skills" class="mb-5 text-2xl font-semibold tracking-tight">{{ .Params.skillsTitle }}</h2>

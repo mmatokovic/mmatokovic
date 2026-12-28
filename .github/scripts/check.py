@@ -8,6 +8,8 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.links = []
+        self.anchors = []
+        self.anchor = None
         self.ids = set()
         self.canonicals = []
         self.previews = {}
@@ -18,6 +20,11 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "a":
+            self.anchor = {"attributes": attrs, "icons": []}
+            self.anchors.append(self.anchor)
+        if tag == "svg" and self.anchor is not None and "i-external" in attrs.get("class", "").split():
+            self.anchor["icons"].append(attrs)
         if tag == "a" and attrs.get("hreflang"):
             self.language_links.append(attrs)
         if tag == "html":
@@ -33,6 +40,10 @@ class Page(HTMLParser):
         for key in ("href", "src"):
             if key in attrs:
                 self.links.append(attrs[key])
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.anchor = None
 
 
 def check_page(root, relative, language, translation):
@@ -69,7 +80,22 @@ def check_page(root, relative, language, translation):
         assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
         assert 1024 < len(data) < 250_000
     assert not {"https://thestination.com/", "https://github.com/mmatokovic/thestination", "https://github.com/mmatokovic/neving"} & set(page.links)
-    assert "Ⰿ" not in file.read_text(encoding="utf-8")
+    html = file.read_text(encoding="utf-8")
+    assert "Ⰿ" not in html and "↗" not in html
+    for anchor in page.anchors:
+        attrs = anchor["attributes"]
+        url = urlsplit(attrs.get("href", ""))
+        external = url.scheme in ("http", "https") and url.netloc != "mmatokovic.dev"
+        if external:
+            assert attrs.get("target") == "_blank", attrs
+        if attrs.get("target") == "_blank":
+            assert {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split()), attrs
+            assert len(anchor["icons"]) == 1, attrs
+            icon = anchor["icons"][0]
+            assert icon.get("width") == icon.get("height") == "14", icon
+            assert icon.get("aria-hidden") == "true", icon
+        else:
+            assert not anchor["icons"], attrs
     for link in page.links:
         url = urlsplit(link)
         if not url.scheme and url.path.startswith("/"):
