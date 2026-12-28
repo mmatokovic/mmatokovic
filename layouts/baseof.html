@@ -2,6 +2,11 @@
 <html lang="{{ site.Language.Locale }}">
 <head>
   {{ partial "head" . }}
+  {{ if hugo.IsProduction }}<meta name="robots" content="noindex">{{ end }}
+  {{ if .IsHome }}
+  <meta property="og:image:alt" content="{{ site.Title }}">
+  <meta name="twitter:image:alt" content="{{ site.Title }}">
+  {{ end }}
 </head>
 <body class="bg-white text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 dark:focus:bg-gray-900">{{ T "skipToContent" }}</a>

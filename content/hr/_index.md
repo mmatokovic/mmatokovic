@@ -1,5 +1,6 @@
 ---
 title: "Od ideje do rješenja."
+images: ["/social/portfolio.png"]
 eyebrow: "Mislav Matoković · Softverski inženjer · Hrvatska"
 intro: "Bavim se razvojem softvera, web stranicama i povezivanjem sustava. Volim projekte u kojima tehnologija pojednostavljuje stvaran posao. Otvoren sam za manje projekte i suradnje."
 cta: "Javi mi se"

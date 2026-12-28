@@ -1,5 +1,6 @@
 ---
 title: "From idea to solution."
+images: ["/social/portfolio.png"]
 eyebrow: "Mislav Matoković · Software engineer · Croatia"
 intro: "I build software, websites and integrations. I enjoy projects where technology makes real work simpler. I’m open to small projects and collaborations."
 cta: "Get in touch"
