@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
@@ -32,7 +32,7 @@ jobs:
       - name: Install Playwright and Chromium
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install -r .github/scripts/preview-requirements.txt
+          .venv/bin/pip install --require-hashes --only-binary=:all: -r .github/scripts/preview-requirements.txt
           .venv/bin/python -m playwright install --with-deps chromium --only-shell
 
       - name: Verify change detection
