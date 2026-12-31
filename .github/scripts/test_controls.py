@@ -72,7 +72,9 @@ def verify_controls(browser, motion):
 
 
 def verify_external_links(browser, viewport, color_scheme):
-    with browser.new_context(viewport=viewport, color_scheme=color_scheme) as context:
+    mobile = viewport["width"] < 640
+    with browser.new_context(viewport=viewport, color_scheme=color_scheme, is_mobile=mobile,
+                             has_touch=mobile, device_scale_factor=2.5 if mobile else 1) as context:
         page = context.new_page()
         for path in ("", "en/"):
             page.goto(BASE_URL + path)
@@ -83,15 +85,19 @@ def verify_external_links(browser, viewport, color_scheme):
                 expect(badge).to_have_attribute("aria-hidden", "true")
                 box = badge.bounding_box()
                 icon = badge.locator("svg").bounding_box()
-                assert box["width"] == box["height"] == 28, box
+                assert box["width"] == box["height"] == 24, box
                 assert icon["width"] == icon["height"] == 14, icon
                 assert abs(icon["x"] + icon["width"] / 2 - box["x"] - box["width"] / 2) <= 0.5
                 assert abs(icon["y"] + icon["height"] / 2 - box["y"] - box["height"] / 2) <= 0.5
-            footer_links = page.locator("footer a:has(> svg.i-external)")
-            assert footer_links.count() > 0
-            for link in footer_links.all():
-                assert link.evaluate("(element) => element.lastChild === element.lastElementChild"), link.text_content()
-
+            inline_links = page.locator("a:has(> svg.i-external):has(> span.sr-only)")
+            assert inline_links.count() > 0
+            for link in inline_links.all():
+                assert link.evaluate("""(element) => {
+                    const icon = element.querySelector("svg.i-external");
+                    const label = element.lastElementChild;
+                    return label.matches("span.sr-only") && icon.nextSibling === label &&
+                        element.lastChild === label;
+                }"""), link.evaluate("(element) => element.outerHTML")
 
 
 if __name__ == "__main__":
