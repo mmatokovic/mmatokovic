@@ -1,2 +1,2 @@
 {{- partial "utils/icon" (dict "name" "external-link" "attributes" `width="14" height="14" class="i-external ml-1 inline-block align-middle"`) -}}
-<span class="sr-only"> ({{ T "opensInNewTab" }})</span>
+<span class="sr-only"> ({{ T "opensInNewTab" }})</span>{{- /* Avoid a visible underlined trailing space in inline links. */ -}}
