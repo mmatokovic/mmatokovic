@@ -71,7 +71,7 @@ def verify_controls(browser, motion):
         assert not errors, errors
 
 
-def verify_preview_badges(browser, viewport, color_scheme):
+def verify_external_links(browser, viewport, color_scheme):
     with browser.new_context(viewport=viewport, color_scheme=color_scheme) as context:
         page = context.new_page()
         for path in ("", "en/"):
@@ -87,6 +87,11 @@ def verify_preview_badges(browser, viewport, color_scheme):
                 assert icon["width"] == icon["height"] == 14, icon
                 assert abs(icon["x"] + icon["width"] / 2 - box["x"] - box["width"] / 2) <= 0.5
                 assert abs(icon["y"] + icon["height"] / 2 - box["y"] - box["height"] / 2) <= 0.5
+            footer_links = page.locator("footer a:has(> svg.i-external)")
+            assert footer_links.count() > 0
+            for link in footer_links.all():
+                assert link.evaluate("(element) => element.lastChild === element.lastElementChild"), link.text_content()
+
 
 
 if __name__ == "__main__":
@@ -101,8 +106,8 @@ if __name__ == "__main__":
                         print(f"Header controls passed: {motion}")
                     for viewport in ({"width": 390, "height": 844}, {"width": 1280, "height": 800}):
                         for color_scheme in ("light", "dark"):
-                            verify_preview_badges(browser, viewport, color_scheme)
-                            print(f"Project preview badges passed: {viewport}, {color_scheme}")
+                            verify_external_links(browser, viewport, color_scheme)
+                            print(f"External link layout passed: {viewport}, {color_scheme}")
                 finally:
                     browser.close()
         finally:
