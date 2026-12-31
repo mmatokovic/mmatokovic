@@ -1,4 +1,4 @@
-"""Browser regression checks for the animated portfolio header."""
+"""Browser regression checks for portfolio controls and project previews."""
 from pathlib import Path
 from subprocess import Popen
 from time import sleep
@@ -71,6 +71,24 @@ def verify_controls(browser, motion):
         assert not errors, errors
 
 
+def verify_preview_badges(browser, viewport, color_scheme):
+    with browser.new_context(viewport=viewport, color_scheme=color_scheme) as context:
+        page = context.new_page()
+        for path in ("", "en/"):
+            page.goto(BASE_URL + path)
+            badges = page.locator("article > a > span:has(svg.i-external)")
+            assert badges.count() > 0
+            for badge in badges.all():
+                expect(badge).to_be_visible()
+                expect(badge).to_have_attribute("aria-hidden", "true")
+                box = badge.bounding_box()
+                icon = badge.locator("svg").bounding_box()
+                assert box["width"] == box["height"] == 28, box
+                assert icon["width"] == icon["height"] == 14, icon
+                assert abs(icon["x"] + icon["width"] / 2 - box["x"] - box["width"] / 2) <= 0.5
+                assert abs(icon["y"] + icon["height"] / 2 - box["y"] - box["height"] / 2) <= 0.5
+
+
 if __name__ == "__main__":
     with Popen(["python3", str(Path(__file__).with_name("serve.py"))]) as server:
         try:
@@ -81,6 +99,10 @@ if __name__ == "__main__":
                     for motion in ("no-preference", "reduce"):
                         verify_controls(browser, motion)
                         print(f"Header controls passed: {motion}")
+                    for viewport in ({"width": 390, "height": 844}, {"width": 1280, "height": 800}):
+                        for color_scheme in ("light", "dark"):
+                            verify_preview_badges(browser, viewport, color_scheme)
+                            print(f"Project preview badges passed: {viewport}, {color_scheme}")
                 finally:
                     browser.close()
         finally:
