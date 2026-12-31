@@ -1,32 +1,32 @@
 <div class="mx-auto max-w-7xl space-y-8 px-4 py-16 text-center sm:px-6 lg:space-y-16 lg:px-8">
-  <p>
-    &copy; {{ now.Year }}
-    {{- with site.Params.copyright }}
-    <a href="{{ .url }}" rel="me noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">{{ .name }}{{ partial "external-link-icon.html" . }}</a>
-    {{- else }}
-    {{ with site.Params.author.name }}{{ . }}{{ end }}
-    {{- end }}
-    {{- with site.Params.license }}
-    · <a href="{{ .url }}" rel="license noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">{{ .name }}{{ partial "external-link-icon.html" . }}</a>
-    {{- end }}
-    <br>
-    {{ T "poweredBy" }}
-    <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">Hugo{{ partial "external-link-icon.html" . }}</a>
-    {{ T "and" }}
-    <a href="https://github.com/mmatokovic/sleeve" rel="noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">Sleeve{{ partial "external-link-icon.html" . }}</a>.
-    {{- with partial "utils/analytics-id" . }}
-    <br>
-    <button type="button" data-consent="open" class="cursor-pointer text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">{{ T "consentSettings" }}</button>
-    {{- end }}
-  </p>
+	<p>
+		&copy; {{ now.Year }}
+		{{- with site.Params.copyright }}
+			<a href="{{ .url }}" rel="me noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">{{ .name }}{{ partial "external-link-icon.html" . }}</a>
+		{{- else }}
+			{{ with site.Params.author.name }}{{ . }}{{ end }}
+		{{- end }}
+		{{- with site.Params.license }}
+			· <a href="{{ .url }}" rel="license noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">{{ .name }}{{ partial "external-link-icon.html" . }}</a>
+		{{- end }}
+		<br>
+		{{ T "poweredBy" }}
+		<a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">Hugo{{ partial "external-link-icon.html" . }}</a>
+		{{ T "and" }}
+		<a href="https://github.com/mmatokovic/sleeve" rel="noopener noreferrer" target="_blank" class="text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">Sleeve{{ partial "external-link-icon.html" . }}</a>.
+		{{- with partial "utils/analytics-id" . }}
+			<br>
+			<button type="button" data-consent="open" class="cursor-pointer text-gray-700 dark:text-gray-300 underline transition hover:text-gray-700/75 dark:hover:text-gray-300/75">{{ T "consentSettings" }}</button>
+		{{- end }}
+	</p>
 </div>
 <div data-back-to-top class="group fixed right-8 bottom-8">
-  <button
-    type="button"
-    class="invisible translate-y-4 cursor-pointer rounded-full bg-white dark:bg-gray-900 p-2 opacity-0 shadow-lg transition-all duration-300 ease-out motion-safe:animate-bounce motion-reduce:transition-none group-data-shown:visible group-data-shown:translate-y-0 group-data-shown:opacity-100">
-    <span class="sr-only">{{ T "backToTop" }}</span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="m11 7.825l-4.9 4.9q-.3.3-.7.288t-.7-.313q-.275-.3-.288-.7t.288-.7l6.6-6.6q.15-.15.325-.212T12 4.425q.2 0 .375.063t.325.212l6.6 6.6q.275.275.275.688t-.275.712q-.3.3-.713.3t-.712-.3L13 7.825V19q0 .425-.288.713T12 20q-.425 0-.713-.288T11 19V7.825Z"/>
-    </svg>
-  </button>
+	<button
+		type="button"
+		class="invisible translate-y-4 cursor-pointer rounded-full bg-white dark:bg-gray-900 p-2 opacity-0 shadow-lg transition-all duration-300 ease-out motion-safe:animate-bounce motion-reduce:transition-none group-data-shown:visible group-data-shown:translate-y-0 group-data-shown:opacity-100">
+		<span class="sr-only">{{ T "backToTop" }}</span>
+		<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<path fill="currentColor" d="m11 7.825l-4.9 4.9q-.3.3-.7.288t-.7-.313q-.275-.3-.288-.7t.288-.7l6.6-6.6q.15-.15.325-.212T12 4.425q.2 0 .375.063t.325.212l6.6 6.6q.275.275.275.688t-.275.712q-.3.3-.713.3t-.712-.3L13 7.825V19q0 .425-.288.713T12 20q-.425 0-.713-.288T11 19V7.825Z"/>
+		</svg>
+	</button>
 </div>

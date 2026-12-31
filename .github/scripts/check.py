@@ -20,7 +20,7 @@ class Page(HTMLParser):
         self.alternates = {}
         self.schemas = []
         self.schema_text = None
-        self.h1_count = 0
+        self.headings = []
         self.favicons = []
         self.stylesheets = []
         self.theme_icons = set()
@@ -47,8 +47,8 @@ class Page(HTMLParser):
         if "id" in attrs:
             assert attrs["id"] not in self.ids, attrs["id"]
             self.ids.add(attrs["id"])
-        if tag == "h1":
-            self.h1_count += 1
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.headings.append(int(tag[1]))
         if tag == "meta":
             self.meta[attrs.get("name") or attrs.get("property")] = attrs.get("content")
         if tag == "link" and attrs.get("hreflang"):
@@ -89,7 +89,9 @@ def check_page(root, relative, language, translation):
     assert page.lang == language
     canonical = f"https://mmatokovic.dev/{relative}"
     assert page.canonicals == [canonical]
-    assert page.h1_count == 1
+    assert page.headings and page.headings[0] == 1
+    assert page.headings.count(1) == 1
+    assert all(next_level <= level + 1 for level, next_level in zip(page.headings, page.headings[1:])), page.headings
     assert page.theme_icons == {"moon", "sun"}
     assert len(page.theme_toggles) == 1
     assert page.theme_toggles[0]["aria-pressed"] == "false"

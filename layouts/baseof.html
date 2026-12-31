@@ -1,37 +1,37 @@
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale }}">
-<head>
-  {{ partial "head" . }}
-  {{ if hugo.IsProduction }}<meta name="robots" content="noindex">{{ end }}
-  {{ if .IsHome }}
-  <meta property="og:image:alt" content="{{ site.Title }}">
-  <meta name="twitter:image:alt" content="{{ site.Title }}">
-  {{ end }}
-</head>
-<body class="bg-white text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100">
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 dark:focus:bg-gray-900">{{ T "skipToContent" }}</a>
-  <div class="mx-auto max-w-4xl px-6 sm:px-8">
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 py-6 dark:border-gray-800">
-      <a href="{{ site.Home.RelPermalink }}" class="font-semibold tracking-tight">{{ site.Title }}</a>
-      <div class="flex items-center gap-2">
-        <button type="button" data-theme-toggle aria-pressed="false" class="rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
-          <span class="sr-only">{{ T "toggleDarkMode" }}</span>
-          {{ partial "controls/theme-icons.html" . }}
-        </button>
-        {{ range .Translations }}
-        <a data-language-switch href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}" class="block rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
-          <span class="sr-only">{{ .Language.Label }}</span>
-          {{ partial "utils/icon" (dict "name" "language" "attributes" "height=24") }}
-        </a>
-        {{ end }}
-      </div>
-    </header>
-    <main id="main" class="min-w-0">
-      {{ block "main" . }}{{ end }}
-    </main>
-    <footer class="border-t border-gray-200 dark:border-gray-800">
-      {{ partial "footer" . }}
-    </footer>
-  </div>
-</body>
+	<head>
+		{{ partial "head" . }}
+		{{ if hugo.IsProduction }}<meta name="robots" content="noindex">{{ end }}
+		{{ if .IsHome }}
+			<meta property="og:image:alt" content="{{ site.Title }}">
+			<meta name="twitter:image:alt" content="{{ site.Title }}">
+		{{ end }}
+	</head>
+	<body class="bg-white text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100">
+		<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 dark:focus:bg-gray-900">{{ T "skipToContent" }}</a>
+		<div class="mx-auto max-w-4xl px-6 sm:px-8">
+			<header class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 py-6 dark:border-gray-800">
+				<a href="{{ site.Home.RelPermalink }}" class="font-semibold tracking-tight">{{ site.Title }}</a>
+				<div class="flex items-center gap-2">
+					<button type="button" data-theme-toggle aria-pressed="false" class="rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+						<span class="sr-only">{{ T "toggleDarkMode" }}</span>
+						{{ partial "controls/theme-icons.html" . }}
+					</button>
+					{{ range .Translations }}
+						<a data-language-switch href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}" class="block rounded-md p-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+							<span class="sr-only">{{ .Language.Label }}</span>
+							{{ partial "utils/icon" (dict "name" "language" "attributes" "height=24") }}
+						</a>
+					{{ end }}
+				</div>
+			</header>
+			<main id="main" class="min-w-0">
+				{{ block "main" . }}{{ end }}
+			</main>
+			<footer class="border-t border-gray-200 dark:border-gray-800">
+				{{ partial "footer" . }}
+			</footer>
+		</div>
+	</body>
 </html>

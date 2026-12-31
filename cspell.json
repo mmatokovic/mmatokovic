@@ -1,0 +1,49 @@
+{
+  "version": "0.2",
+  "import": [
+    "@cspell/dict-hr-hr/cspell-ext.json"
+  ],
+  "language": "en",
+  "files": [
+    "content/**/*.md",
+    "README.adoc",
+    "data/technologies.json"
+  ],
+  "overrides": [
+    {
+      "filename": "content/hr/**/*.md",
+      "language": "hr,en",
+      "dictionaries": [
+        "hr-hr"
+      ]
+    },
+    {
+      "filename": "data/technologies.json",
+      "language": "hr,en",
+      "dictionaries": [
+        "hr-hr"
+      ]
+    }
+  ],
+  "ignoreRegExpList": [
+    "/(?:https?:\\/\\/|mailto:)[^\\s\\]\\\"]+/g",
+    "/\\/(?:social|previews)\\/[^\\s\\\"]+/g"
+  ],
+  "words": [
+    "barcodes",
+    "barkodova",
+    "eRačuna",
+    "fiscalization",
+    "Fiskalizacija",
+    "fiskalizaciju",
+    "githubactions",
+    "Hubu",
+    "Matoković",
+    "Mislav",
+    "osiguranje",
+    "Pantrio",
+    "redhatopenshift",
+    "Squarespace",
+    "validaciju"
+  ]
+}

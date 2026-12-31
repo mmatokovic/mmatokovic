@@ -3,6 +3,6 @@
 {{- $small := $source.Resize "480x webp q75" }}
 {{- $medium := $source.Resize "768x webp q75" }}
 <img src="{{ $small.RelPermalink }}"
-  srcset="{{ $small.RelPermalink }} 480w, {{ $medium.RelPermalink }} 768w, {{ . }} {{ $source.Width }}w"
-  sizes="(min-width: 56rem) 25.25rem, (min-width: 40rem) calc((100vw - 5.25rem) / 2), calc(100vw - 3rem)"
-  width="{{ $source.Width }}" height="{{ $source.Height }}" alt="" loading="lazy" decoding="async" class="block h-auto w-full">
+	srcset="{{ $small.RelPermalink }} 480w, {{ $medium.RelPermalink }} 768w, {{ . }} {{ $source.Width }}w"
+	sizes="(min-width: 56rem) 25.25rem, (min-width: 40rem) calc((100vw - 5.25rem) / 2), calc(100vw - 3rem)"
+	width="{{ $source.Width }}" height="{{ $source.Height }}" alt="" loading="lazy" decoding="async" class="block h-auto w-full">

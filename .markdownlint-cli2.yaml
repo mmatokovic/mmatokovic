@@ -1,0 +1,9 @@
+# The portfolio's H1 is supplied by its Hugo front matter. The rendered
+# heading hierarchy is checked separately in .github/scripts/check.py.
+config:
+  MD013: false
+  MD041: false
+globs:
+  - AGENTS.md
+  - content/**/*.md
+# License text is preserved verbatim in NOTICE.md; README.adoc is AsciiDoc.
