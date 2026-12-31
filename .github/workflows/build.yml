@@ -38,7 +38,8 @@ jobs:
           curl -fsSL "https://github.com/gohugoio/gotmplfmt/releases/download/v${VERSION}/$ASSET" -o "$RUNNER_TEMP/$ASSET"
           echo "da94a672f226d8e7d50caaf202457cee55d17b095232edaf240a010f0d78a61f  $RUNNER_TEMP/$ASSET" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/$ASSET" -C "$RUNNER_TEMP" gotmplfmt
-          diff -u /dev/null <("$RUNNER_TEMP/gotmplfmt" -d layouts)
+          "$RUNNER_TEMP/gotmplfmt" -d layouts > "$RUNNER_TEMP/gotmplfmt.diff"
+          diff -u /dev/null "$RUNNER_TEMP/gotmplfmt.diff"
 
       - name: Install Hugo
         run: |
