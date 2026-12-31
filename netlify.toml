@@ -3,7 +3,7 @@
   command = "hugo --gc --minify --panicOnWarning"
 
 [build.environment]
-  HUGO_VERSION = "0.168.0"
+  HUGO_VERSION = "0.173.2"
 
 [context.branch-deploy]
   environment = { HUGO_ENVIRONMENT = "preview" }

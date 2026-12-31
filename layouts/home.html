@@ -1,91 +1,91 @@
 {{ define "main" }}
 <section class="py-12 sm:py-16" aria-labelledby="title">
-  <p class="mb-4 text-sm font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ .Params.eyebrow }}</p>
-  <h1 id="title" class="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{{ .Title }}</h1>
-  <p class="mt-5 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">{{ .Params.intro }}</p>
-  <div class="mt-7 flex flex-wrap items-center gap-4">
-    <a class="rounded-lg bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300" href="mailto:{{ site.Params.author.email }}">{{ .Params.cta }}</a>
-    <a href="#projects" class="px-2 py-3 text-sm font-medium underline underline-offset-4">{{ .Params.projectLink }}</a>
-  </div>
+	<p class="mb-4 text-sm font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ .Params.eyebrow }}</p>
+	<h1 id="title" class="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{{ .Title }}</h1>
+	<p class="mt-5 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">{{ .Params.intro }}</p>
+	<div class="mt-7 flex flex-wrap items-center gap-4">
+		<a class="rounded-lg bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300" href="mailto:{{ site.Params.author.email }}">{{ .Params.cta }}</a>
+		<a href="#projects" class="px-2 py-3 text-sm font-medium underline underline-offset-4">{{ .Params.projectLink }}</a>
+	</div>
 </section>
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="services">
-  <h2 id="services" class="mb-6 text-2xl font-semibold tracking-tight">{{ .Params.servicesTitle }}</h2>
-  <div class="grid gap-6 sm:grid-cols-2">
-    {{ range .Params.services }}
-    <div>
-      <h3 class="font-medium">{{ .name }}</h3>
-      <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
-    </div>
-    {{ end }}
-  </div>
+	<h2 id="services" class="mb-6 text-2xl font-semibold tracking-tight">{{ .Params.servicesTitle }}</h2>
+	<div class="grid gap-6 sm:grid-cols-2">
+		{{ range .Params.services }}
+			<div>
+				<h3 class="font-medium">{{ .name }}</h3>
+				<p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
+			</div>
+		{{ end }}
+	</div>
 </section>
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="projects">
-  <h2 id="projects" class="mb-2 text-2xl font-semibold tracking-tight">{{ .Params.projectsTitle }}</h2>
-  <p class="mb-6 text-sm text-gray-600 dark:text-gray-400">{{ .Params.projectsIntro }}</p>
-  <div class="grid gap-5 sm:grid-cols-2">
-    {{ range .Params.projects }}
-    {{ if .preview }}
-    {{ $website := index .links 0 }}
-    <article class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
-      <a href="{{ $website.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}: {{ $website.label }} ({{ T "opensInNewTab" }})" class="relative block border-b border-gray-200 dark:border-gray-800">
-        {{ partial "project-preview.html" .preview }}
-        <span aria-hidden="true" class="absolute top-2 right-2 grid size-6 place-items-center rounded bg-white/90 dark:bg-gray-900/90">{{ partial "utils/icon" (dict "name" "external-link" "attributes" `width="14" height="14" class="i-external block"`) }}</span>
-      </a>
-      <div class="p-5">
-        {{ partial "project-category.html" . }}
-        <h3 class="text-lg font-semibold">{{ .name }}</h3>
-        <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
-        <div class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
-          {{ $project := . }}
-          {{ range .links }}
-          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $project.name }}: {{ .label }} ({{ T "opensInNewTab" }})" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
-          {{ end }}
-        </div>
-      </div>
-    </article>
-    {{ end }}
-    {{ end }}
-  </div>
-  <h3 class="mt-10 mb-3 text-lg font-semibold">{{ .Params.projectsOtherTitle }}</h3>
-  <ul class="divide-y divide-gray-200 dark:divide-gray-800">
-    {{ range .Params.projects }}
-    {{ if not .preview }}
-    <li class="py-4">
-      {{ partial "project-category.html" . }}
-      <h4 class="font-semibold">{{ .name }}</h4>
-      <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
-      <div class="mt-2 flex flex-wrap gap-4 text-sm font-medium">
-        {{ $project := . }}
-        {{ range .links }}
-        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $project.name }}: {{ .label }} ({{ T "opensInNewTab" }})" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
-        {{ end }}
-      </div>
-    </li>
-    {{ end }}
-    {{ end }}
-  </ul>
-  <a class="mt-6 inline-block text-sm font-medium underline underline-offset-4" href="https://github.com/mmatokovic" target="_blank" rel="noopener noreferrer">{{ .Params.githubLink }}{{ partial "external-link-icon.html" . }}</a>
+	<h2 id="projects" class="mb-2 text-2xl font-semibold tracking-tight">{{ .Params.projectsTitle }}</h2>
+	<p class="mb-6 text-sm text-gray-600 dark:text-gray-400">{{ .Params.projectsIntro }}</p>
+	<div class="grid gap-5 sm:grid-cols-2">
+		{{ range .Params.projects }}
+			{{ if .preview }}
+				{{ $website := index .links 0 }}
+				<article class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
+					<a href="{{ $website.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}: {{ $website.label }} ({{ T "opensInNewTab" }})" class="relative block border-b border-gray-200 dark:border-gray-800">
+						{{ partial "project-preview.html" .preview }}
+						<span aria-hidden="true" class="absolute top-2 right-2 grid size-6 place-items-center rounded bg-white/90 dark:bg-gray-900/90">{{ partial "utils/icon" (dict "name" "external-link" "attributes" `width="14" height="14" class="i-external block"`) }}</span>
+					</a>
+					<div class="p-5">
+						{{ partial "project-category.html" . }}
+						<h3 class="text-lg font-semibold">{{ .name }}</h3>
+						<p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
+						<div class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
+							{{ $project := . }}
+							{{ range .links }}
+								<a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $project.name }}: {{ .label }} ({{ T "opensInNewTab" }})" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
+							{{ end }}
+						</div>
+					</div>
+				</article>
+			{{ end }}
+		{{ end }}
+	</div>
+	<h3 class="mt-10 mb-3 text-lg font-semibold">{{ .Params.projectsOtherTitle }}</h3>
+	<ul class="divide-y divide-gray-200 dark:divide-gray-800">
+		{{ range .Params.projects }}
+			{{ if not .preview }}
+				<li class="py-4">
+					{{ partial "project-category.html" . }}
+					<h4 class="font-semibold">{{ .name }}</h4>
+					<p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description }}</p>
+					<div class="mt-2 flex flex-wrap gap-4 text-sm font-medium">
+						{{ $project := . }}
+						{{ range .links }}
+							<a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $project.name }}: {{ .label }} ({{ T "opensInNewTab" }})" class="underline underline-offset-4">{{ .label }}{{ partial "external-link-icon.html" . }}</a>
+						{{ end }}
+					</div>
+				</li>
+			{{ end }}
+		{{ end }}
+	</ul>
+	<a class="mt-6 inline-block text-sm font-medium underline underline-offset-4" href="https://github.com/mmatokovic" target="_blank" rel="noopener noreferrer">{{ .Params.githubLink }}{{ partial "external-link-icon.html" . }}</a>
 </section>
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="skills">
-  <h2 id="skills" class="mb-5 text-2xl font-semibold tracking-tight">{{ .Params.skillsTitle }}</h2>
-  <div class="divide-y divide-gray-100 dark:divide-gray-800">
-    {{ range hugo.Data.technologies.groups }}
-    <div class="py-4 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
-      <h3 class="mb-3 text-xs font-medium uppercase tracking-wide text-gray-500 sm:mb-0 dark:text-gray-400">{{ index .labels $.Language.Lang }}</h3>
-      <ul class="flex flex-wrap items-center gap-x-4 gap-y-3">
-        {{ range .icons }}
-        <li class="grid h-9 w-9 place-items-center">
-          {{ partial "technology-icon.html" (dict "icon" . "size" 32 "classes" "h-8 w-8") }}
-        </li>
-        {{ end }}
-      </ul>
-    </div>
-    {{ end }}
-  </div>
+	<h2 id="skills" class="mb-5 text-2xl font-semibold tracking-tight">{{ .Params.skillsTitle }}</h2>
+	<div class="divide-y divide-gray-100 dark:divide-gray-800">
+		{{ range hugo.Data.technologies.groups }}
+			<div class="py-4 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+				<h3 class="mb-3 text-xs font-medium uppercase tracking-wide text-gray-500 sm:mb-0 dark:text-gray-400">{{ index .labels $.Language.Lang }}</h3>
+				<ul class="flex flex-wrap items-center gap-x-4 gap-y-3">
+					{{ range .icons }}
+						<li class="grid h-9 w-9 place-items-center">
+							{{ partial "technology-icon.html" (dict "icon" . "size" 32 "classes" "h-8 w-8") }}
+						</li>
+					{{ end }}
+				</ul>
+			</div>
+		{{ end }}
+	</div>
 </section>
 <section class="border-t border-gray-200 py-10 dark:border-gray-800" aria-labelledby="contact">
-  <h2 id="contact" class="text-2xl font-semibold tracking-tight">{{ .Params.contactTitle }}</h2>
-  <p class="mt-3 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-300">{{ .Params.contactText }}</p>
-  <a class="mt-5 inline-block rounded-lg bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300" href="mailto:{{ site.Params.author.email }}">{{ site.Params.author.email }}</a>
+	<h2 id="contact" class="text-2xl font-semibold tracking-tight">{{ .Params.contactTitle }}</h2>
+	<p class="mt-3 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-300">{{ .Params.contactText }}</p>
+	<a class="mt-5 inline-block rounded-lg bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300" href="mailto:{{ site.Params.author.email }}">{{ site.Params.author.email }}</a>
 </section>
 {{ end }}

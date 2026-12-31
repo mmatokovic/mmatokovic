@@ -1,24 +1,24 @@
 {{- $u := urls.Parse .Destination }}
 {{- $href := .Destination }}
 {{- if and (not $u.IsAbs) (not $u.Host) $u.Path }}
-  {{- $query := "" }}
-  {{- with $u.RawQuery }}{{ $query = printf "?%s" . }}{{ end }}
-  {{- $fragment := "" }}
-  {{- with $u.Fragment }}{{ $fragment = printf "#%s" . }}{{ end }}
-  {{- with .PageInner.GetPage $u.Path }}
-    {{- $href = printf "%s%s%s" .RelPermalink $query $fragment }}
-  {{- else }}
-    {{- with or (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) }}
-      {{- $href = .RelPermalink }}
-    {{- else }}
-      {{- if not (fileExists (path.Join "static" $u.Path)) }}
-        {{- warnf "Link %q not found from %q" .Destination .Page.String }}
-      {{- end }}
-    {{- end }}
-  {{- end }}
+	{{- $query := "" }}
+	{{- with $u.RawQuery }}{{ $query = printf "?%s" . }}{{ end }}
+	{{- $fragment := "" }}
+	{{- with $u.Fragment }}{{ $fragment = printf "#%s" . }}{{ end }}
+	{{- with .PageInner.GetPage $u.Path }}
+		{{- $href = printf "%s%s%s" .RelPermalink $query $fragment }}
+	{{- else }}
+		{{- with or (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) }}
+			{{- $href = .RelPermalink }}
+		{{- else }}
+			{{- if not (fileExists (path.Join "static" $u.Path)) }}
+				{{- warnf "Link %q not found from %q" .Destination .Page.String }}
+			{{- end }}
+		{{- end }}
+	{{- end }}
 {{- end -}}
 {{- $isExternal := and $u.Host (in (slice "" "http" "https") $u.Scheme) (ne (lower $u.Host) (lower (urls.Parse site.BaseURL).Host)) -}}
 <a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }} class="font-medium text-blue-600 dark:text-blue-400 hover:underline">
-  {{- .Text }}
-  {{- if $isExternal }}{{ partial "external-link-icon.html" . }}{{ end -}}
+	{{- .Text }}
+	{{- if $isExternal }}{{ partial "external-link-icon.html" . }}{{ end -}}
 </a>

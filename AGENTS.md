@@ -15,9 +15,14 @@ The site uses the pinned [Sleeve](https://github.com/mmatokovic/sleeve) submodul
 ## Build and deployment
 
 ```sh
+pnpm lint:markdown
+pnpm lint:spelling
+gotmplfmt -d layouts
 hugo --gc --minify --panicOnWarning
 python3 .github/scripts/check.py
 ```
+
+Use gotmplfmt 0.5.0 for owned templates, and `gotmplfmt -w layouts` to apply formatting. The CSpell configuration checks both Croatian and English; extend its project vocabulary only for legitimate names and terms.
 
 Netlify imports this repository on `main`, uses the repository root as the base and leaves the package directory blank. The root `netlify.toml` pins Hugo and publishes `public/`.
 
