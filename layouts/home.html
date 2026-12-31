@@ -29,7 +29,7 @@
     <article class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
       <a href="{{ $website.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}: {{ $website.label }} ({{ T "opensInNewTab" }})" class="relative block border-b border-gray-200 dark:border-gray-800">
         {{ partial "project-preview.html" .preview }}
-        <span aria-hidden="true" class="absolute top-2 right-2 grid size-7 place-items-center rounded bg-white/90 dark:bg-gray-900/90">{{ partial "utils/icon" (dict "name" "external-link" "attributes" `width="14" height="14" class="i-external block"`) }}</span>
+        <span aria-hidden="true" class="absolute top-2 right-2 grid size-6 place-items-center rounded bg-white/90 dark:bg-gray-900/90">{{ partial "utils/icon" (dict "name" "external-link" "attributes" `width="14" height="14" class="i-external block"`) }}</span>
       </a>
       <div class="p-5">
         {{ partial "project-category.html" . }}
